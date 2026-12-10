@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>銀月金陽：午夜商會 — 隱藏身分的卡牌遊戲</title>
+<meta name="description" content="3–6 人隱藏身分卡牌遊戲。動物們戴著面具，在月圓之夜的詛咒拍賣會上競標、收集碎片，也提防誰是同伴。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a13; --bg2:#120e1a; --surface:#17121f; --surface2:#1d1727;
+  --line:rgba(232,227,240,.09); --line2:rgba(232,227,240,.18);
+  --text:#e8e3f0; --muted:#9a91ab; --faint:#6f6781;
+  --violet:#a78bdb; --green:#8fc47a; --gold:#d9bf72; --red:#d1707a;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+section{padding:110px 0 20px}
+.eyebrow{font-size:13px;letter-spacing:.28em;color:var(--green);text-transform:uppercase;margin:0 0 14px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.25;margin:0 0 18px;letter-spacing:.03em}
+h3{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:.04em}
+.lead{color:var(--muted);max-width:640px;font-size:18px;margin:0}
+.lead b,.muted b,p b{color:var(--text);font-weight:500}
+.muted{color:var(--muted)}
+
+/* 滾動淡入 */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* 導覽 */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,10,19,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:var(--serif);font-weight:700;letter-spacing:.18em;font-size:16px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{font-size:14px;color:var(--muted);letter-spacing:.08em;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-8%;top:8%;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(143,196,122,.18) 0,rgba(167,139,219,.10) 38%,transparent 68%);filter:blur(6px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero .sub2{font-family:var(--serif);font-size:22px;letter-spacing:.5em;color:var(--muted);margin:-4px 0 6px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(56px,9.5vw,112px);line-height:1.05;margin:0;letter-spacing:.06em}
+.hero h1 span{color:var(--green)}
+.hero .en{font-size:13px;letter-spacing:.5em;color:var(--faint);margin:20px 0 26px}
+.hero p.lead{font-size:19px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 34px}
+.chip{font-size:13px;padding:3px 14px;border:1px solid var(--line2);border-radius:99px;color:var(--muted)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 28px;border-radius:99px;font-size:15px;letter-spacing:.08em;border:1px solid var(--line2);transition:.25s}
+.btn.main{background:var(--green);border-color:var(--green);color:#10200b;font-weight:700}
+.btn.main:hover{background:#a3d68f;transform:translateY(-2px)}
+.btn:not(.main):hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px)}
+.art svg{width:100%;height:auto;display:block;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.tw{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.9}50%{opacity:.25}}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:var(--faint)}
+
+/* 世界觀 */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px}
+.story p{margin:0 0 16px;color:var(--muted)}
+.quote{border-left:2px solid var(--green);padding:4px 0 4px 22px;font-family:var(--serif);font-size:20px;line-height:1.9;color:var(--text)}
+.quote small{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;color:var(--faint);letter-spacing:.1em}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:15px 0;border-bottom:1px solid var(--line);color:var(--muted);display:flex;gap:16px}
+.facts li:first-child{border-top:1px solid var(--line)}
+.facts b{color:var(--text);font-weight:500;min-width:76px}
+
+/* 陣營 */
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px 28px;position:relative;overflow:hidden;transition:.3s}
+.f::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--c)}
+.f:hover{transform:translateY(-4px);border-color:var(--line2)}
+.f .mk{width:46px;height:46px;border-radius:50%;border:1px solid var(--c);display:grid;place-items:center;color:var(--c);font-size:20px;margin-bottom:18px}
+.f h3{font-size:24px}
+.f .sub{font-size:12px;letter-spacing:.2em;color:var(--c);margin:4px 0 14px}
+.f p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.75}
+.f .goal{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--text)}
+.f.a{--c:var(--violet)} .f.b{--c:var(--gold)} .f.c{--c:var(--green)}
+.callout{margin-top:26px;padding:18px 24px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:15.5px}
+.callout b{color:var(--text)}
+
+/* 玩法 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
+.step{padding:28px 24px 8px 0;position:relative}
+.step + .step{padding-left:24px;border-left:1px solid var(--line)}
+.step .n{font-family:var(--serif);font-size:54px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px var(--violet);opacity:.7}
+.step h3{font-size:21px;margin:12px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+
+/* 規則手風琴 */
+.acc{margin-top:40px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.04em}
+summary::-webkit-details-marker{display:none}
+summary small{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--faint);letter-spacing:.02em;flex:1;text-align:right}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:26px;color:var(--green);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 4px 26px;color:var(--muted);font-size:15.5px;max-width:820px}
+details .body p{margin:0 0 12px}
+details ul{margin:6px 0 12px;padding-left:20px}
+details li{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--faint);font-weight:500;font-size:12.5px;letter-spacing:.12em}
+.tbl td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+
+/* 信物牌 */
+.cards{display:flex;gap:26px;flex-wrap:wrap;margin-top:48px;align-items:flex-start}
+.card{width:196px;height:274px;border-radius:14px;padding:14px;background:linear-gradient(170deg,var(--surface2),var(--surface));border:1px solid var(--line2);position:relative;transition:.35s;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card:hover{transform:translateY(-8px) rotate(-1.5deg);border-color:var(--c)}
+.card::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:10px;pointer-events:none}
+.card .t{display:flex;justify-content:space-between;align-items:flex-start}
+.card .v{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1;color:var(--c)}
+.card .ty{font-size:12px;letter-spacing:.14em;color:var(--muted);padding-top:6px}
+.card svg{display:block;width:84px;height:84px;margin:10px auto 6px}
+.card .e{position:absolute;left:14px;right:14px;bottom:14px;border-top:1px solid var(--line);padding-top:8px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.5}
+.card .e b{display:block;font-family:var(--serif);font-size:17px;color:var(--text);margin-bottom:1px}
+.card.a{--c:var(--violet)} .card.b{--c:var(--gold)} .card.x{--c:var(--green)}
+.legend{flex:1;min-width:250px;align-self:center;color:var(--muted);font-size:15.5px}
+.legend ol{margin:10px 0 0;padding-left:20px}
+.legend li{margin:6px 0}
+
+/* 角色 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 26px}
+.flt{background:none;border:1px solid var(--line2);color:var(--muted);padding:3px 16px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.flt:hover{color:var(--text);border-color:var(--text)}
+.flt.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:500}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;transition:.3s;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.role:hover{border-color:var(--line2);transform:translateY(-3px);background:var(--surface2)}
+.role .h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.role .em{width:42px;height:42px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);display:grid;place-items:center;font-size:22px}
+.role h3{font-size:19px;line-height:1.2}
+.role .ty{font-size:11.5px;letter-spacing:.2em;color:var(--faint)}
+.role .k{font-size:11px;letter-spacing:.18em;color:var(--green);margin:12px 0 2px}
+.role .k.w{color:var(--violet)}
+.role p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.role p.ab{color:var(--text)}
+.role .nk{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--faint);margin-left:6px}
+.role .k.m{color:var(--gold)}
+.role p.wish{font-style:italic;color:var(--gold);opacity:.9}
+.note{font-size:13.5px;color:var(--faint);margin-top:26px}
+
+/* 人數 */
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;margin-top:40px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.panel h3{font-size:18px;margin-bottom:6px}
+
+footer{margin-top:130px;border-top:1px solid var(--line);padding:56px 0 70px;text-align:center;color:var(--faint);font-size:14px}
+footer .q{font-family:var(--serif);font-size:22px;color:var(--text);line-height:1.9;margin-bottom:14px}
+
+@media(max-width:900px){
+  .hero .wrap,.story,.two{grid-template-columns:1fr}
+  .art{max-width:380px;margin:0 auto}
+  .fac{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{padding:24px 18px 8px 0}.step:nth-child(3){border-left:none;padding-left:0}
+  nav ul{display:none}
+  summary small{display:none}
+}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step + .step{border-left:none;padding-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">銀月金陽</a>
+  <ul>
+    <li><a href="#world">世界觀</a></li>
+    <li><a href="#factions">陣營</a></li>
+    <li><a href="#play">玩法</a></li>
+    <li><a href="#rules">規則</a></li>
+    <li><a href="#cards">信物牌</a></li>
+    <li><a href="#roles">角色</a></li>
+  </ul>
+</div></nav>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">3–6 人　隱藏身分　卡牌競標</p>
+      <h1>銀月<span>金陽</span></h1>
+      <div class="sub2">午夜商會</div>
+      <div class="en">MOON &amp; SUN · THE MIDNIGHT GUILD</div>
+      <p class="lead">月圓之夜，森林深處的廢棄劇院開場。動物們戴著面具走進來，沒有人知道誰是同伴、誰是對手。今晚的拍品，<b>有些是寶物，有些是詛咒</b>。</p>
+      <div class="chips"><span class="chip">競標</span><span class="chip">收集</span><span class="chip">偽裝</span><span class="chip">提防</span></div>
+      <div class="btns"><a class="btn main" href="#play">怎麼玩</a><a class="btn" href="#roles">認識 25 位來客</a></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="mg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e8f3dc"/><stop offset="1" stop-color="#9ec58a"/></radialGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#8fc47a" stop-opacity=".35"/><stop offset="1" stop-color="#8fc47a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="230" cy="170" r="190" fill="url(#glow)"/>
+        <circle cx="230" cy="170" r="104" fill="url(#mg)"/>
+        <g fill="#7ea46d" opacity=".55"><circle cx="198" cy="148" r="15"/><circle cx="262" cy="200" r="11"/><circle cx="236" cy="124" r="8"/><circle cx="210" cy="206" r="6"/></g>
+        <g fill="#e8e3f0" class="tw"><circle cx="60" cy="70" r="2.2"/><circle cx="110" cy="30" r="1.6"/><circle cx="380" cy="64" r="2"/><circle cx="360" cy="300" r="1.6"/><circle cx="48" cy="250" r="1.8"/></g>
+        <!-- 樹枝與烏鴉剪影 -->
+        <path d="M0 330 Q120 318 230 336 T420 322" fill="none" stroke="#1c1526" stroke-width="9" stroke-linecap="round"/>
+        <path d="M120 326 q-30 -26 -64 -30 M300 332 q26 -22 60 -22" fill="none" stroke="#1c1526" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#1c1526">
+          <ellipse cx="206" cy="298" rx="46" ry="30"/>
+          <circle cx="248" cy="270" r="22"/>
+          <path d="M266 266 L304 276 L266 284Z" fill="#d9bf72"/>
+          <path d="M164 300 L116 328 L170 318Z"/>
+          <path d="M190 326 v12 M216 328 v12" stroke="#1c1526" stroke-width="4" fill="none"/>
+        </g>
+        <circle cx="254" cy="266" r="4" fill="#d7f08c"/>
+        <path d="M222 244 q26 -22 52 -4 l-4 16 q-22 -12 -44 2z" fill="#0d0a13"/>
+        <rect x="233" y="222" width="34" height="24" rx="3" fill="#0d0a13"/>
+        <rect x="229" y="240" width="42" height="7" rx="3" fill="#0d0a13"/>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<!-- 世界觀 -->
+<section id="world">
+  <div class="wrap">
+    <p class="eyebrow rv">世界觀</p>
+    <h2 class="rv">今晚，劇院開場</h2>
+    <p class="lead rv">在森林深處，一座被遺忘的劇院每逢月圓就會重新點亮。這裡舉辦的不是普通的拍賣。</p>
+    <div class="story">
+      <div class="rv">
+        <div class="quote">「歡迎，各位來客。本場拍賣不收金錢——您身上的每一件東西，都能拿來抵價。」<br>「至於拍品嘛，有些蓋著黑布。請自行承擔風險。嘎。」<small>— 拍賣師・老烏鴉</small></div>
+        <p style="margin-top:26px">老烏鴉主持每一場拍賣，也敲響決定誰先開始的午夜鐘聲。他不屬於任何一邊，只負責宣布成交。</p>
+      </div>
+      <ul class="facts rv">
+        <li><b>舞台</b><span>森林深處的廢棄劇院，月圓之夜開場。</span></li>
+        <li><b>來客</b><span>全是動物，戴著面具，沒人知道彼此的底細。</span></li>
+        <li><b>傳說</b><span>集齊銀月碎片或金陽碎片，就能許下一個願望。</span></li>
+        <li><b>貨幣</b><span>沒有錢。手上的每張牌都是信物，也是籌碼。</span></li>
+        <li><b>詛咒</b><span>拍品裡混著詛咒徽章，誰收下，誰倒楣。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 陣營 -->
+<section id="factions">
+  <div class="wrap">
+    <p class="eyebrow rv">三個陣營</p>
+    <h2 class="rv">你戴著誰的面具？</h2>
+    <p class="lead rv">開局每人秘密拿到一張面具牌，只有自己知道。收集區是公開的——你買了什麼，大家都看得到。所以你可以誠實，也可以<b>假裝</b>。</p>
+    <div class="fac">
+      <div class="f a rv">
+        <div class="mk">☾</div><h3>銀月商會</h3><div class="sub">低調 · 夜晚</div>
+        <p>喜歡在暗處安靜做生意的一派。</p>
+        <div class="goal">隊上<b>任何一人</b>收集 <b>4 個銀月碎片</b>，全隊獲勝。</div>
+      </div>
+      <div class="f b rv">
+        <div class="mk">☀</div><h3>金陽商會</h3><div class="sub">張揚 · 白晝</div>
+        <p>喜歡大聲喊價、高調亮相的一派。</p>
+        <div class="goal">隊上<b>任何一人</b>收集 <b>4 個金陽碎片</b>，全隊獲勝。</div>
+      </div>
+      <div class="f c rv">
+        <div class="mk">?</div><h3>流浪客</h3><div class="sub">單打獨鬥 · 各懷執念</div>
+        <p>不屬於任何商會，每個角色都有自己的心願。</p>
+        <div class="goal">收集 <b>5 個碎片</b>，銀月、金陽<b>各至少 2 個</b>。</div>
+      </div>
+    </div>
+    <div class="callout rv"><b>別人的碎片不算進你的勝利</b>，但收下它們可以偽裝自己，也可以擋住對手。達成目標的瞬間遊戲就結束。</div>
+  </div>
+</section>
+
+<!-- 玩法 -->
+<section id="play">
+  <div class="wrap">
+    <p class="eyebrow rv">每個回合</p>
+    <h2 class="rv">四個動作，一場博弈</h2>
+    <p class="lead rv">手上的牌<b>同時是信物、貨幣，也是一次性的效果</b>。你每回合都得丟一張牌讓大家搶——丟什麼，既是線索，也可能是陷阱。</p>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>抽牌</h3><p>輪到你時抽 2 張。每輪結束，所有人再各抽 1 張。手牌上限 7 張。</p></div>
+      <div class="step rv"><div class="n">2</div><h3>上架拍品</h3><p><b>必須</b>打出一張信物，可以亮出來，也可以蓋住。蓋著的可能是寶物，也可能是詛咒。</p></div>
+      <div class="step rv"><div class="n">3</div><h3>喊價</h3><p>從你的下一位開始輪流把牌打在面前，總面額要越來越高，不跟就退出。<b>打出的牌不會還給你。</b></p></div>
+      <div class="step rv"><div class="n">4</div><h3>得標</h3><p>最後留下的人得標，放進公開的收集區。他付的牌歸你，輸家的牌丟棄。湊齊目標就立刻獲勝。</p></div>
+    </div>
+    <div class="callout rv"><b>沒人出價怎麼辦？</b>出牌者自己收下。所以別丟出一個自己不想要的詛咒，還指望沒人發現。</div>
+  </div>
+</section>
+
+<!-- 規則 -->
+<section id="rules">
+  <div class="wrap">
+    <p class="eyebrow rv">詳細規則</p>
+    <h2 class="rv">點開看細節</h2>
+    <div class="acc rv">
+      <details open>
+        <summary>競標怎麼運作<small>累計加價・全員付費</small></summary>
+        <div class="body">
+          <ul>
+            <li>從出牌者的下一位開始，順時針輪流。每個人可以<b>加牌喊價</b>，或<b>pass</b> 退出（退出後不能再加入）。</li>
+            <li>喊價是<b>累計</b>的：你面前所有牌的面額總和，必須超過目前最高者。超出的部分不找零。</li>
+            <li>出牌者自己不喊價。最後剩下的人得標。</li>
+            <li><b>全員付費</b>：得標者打出的牌付給出牌者；輸家打出的牌直接丟棄（用「保險」可以取回）。</li>
+            <li>沒有人出價時，出牌者自己收下拍品。</li>
+            <li>蓋著的拍品得標後，得標者先偷看、處理各種能力，才公開放進收集區。</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>詛咒徽章與燙手山芋<small>公開的詛咒，玩法反過來</small></summary>
+        <div class="body">
+          <p>詛咒徽章可以蓋著混在拍品裡（走一般競標，可能拿來陷害別人），也可以公開打出。公開打出時進入<b>反向競標</b>：</p>
+          <ul>
+            <li>從出牌者的下一位開始，出牌者最後。輪到你時，要嘛打出<b>比上一位更高的面額</b>把詛咒推給下一位（第一位至少 1），要嘛<b>吞下</b>它。</li>
+            <li>吞下的人拿走桌上累積的所有牌作為補償；但若吞下後因此倒下，這些牌改為丟棄。</li>
+            <li>「推托」效果牌可以不出牌就推給下一位。</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>倒下與回歸<small>收到第 2 枚詛咒就昏倒</small></summary>
+        <div class="body">
+          <ul>
+            <li>收集區有 <b>2 個詛咒徽章</b>就立刻倒下，徽章清空。</li>
+            <li>回歸二選一：<b>休息 2 回合</b>（跳過自己的 2 個回合，第 3 個回合回歸），或<b>丟 2 個碎片</b>後立刻回歸。</li>
+            <li>休息期間不抽牌、不能出價、不能被當目標；手牌和收集區都保留。隊友獲勝時，倒下的人也一起贏。</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>8 種手牌效果<small>用掉就丟，不計入出價</small></summary>
+        <div class="body">
+          <p>在競標中輪到你時使用，每次最多一張。面額越高的牌，效果越弱。</p>
+          <table class="tbl">
+            <tr><th>效果</th><th>作用</th></tr>
+            <tr><td>抽牌</td><td>抽 2 張牌</td></tr>
+            <tr><td>偷牌</td><td>從指定玩家的手牌隨機拿 1 張</td></tr>
+            <tr><td>破壞</td><td>指定玩家隨機丟 1 張手牌</td></tr>
+            <tr><td>封口</td><td>指定玩家本次競標不能再出價</td></tr>
+            <tr><td>推托</td><td>反向競標時，不出牌就把詛咒推給下一位</td></tr>
+            <tr><td>鑑定</td><td>偷看蓋著的拍品是什麼</td></tr>
+            <tr><td>保險</td><td>與出價同時使用；沒得標就取回你打出的牌</td></tr>
+            <tr><td>驗面具</td><td>指定玩家秘密告訴你一個他「不屬於」的陣營</td></tr>
+          </table>
+        </div>
+      </details>
+      <details>
+        <summary>開局與先手<small>午夜鐘聲</small></summary>
+        <div class="body">
+          <ul>
+            <li>發面具牌 → 每人拿 3 張角色牌，同時秘密選 1 張並公開 → 發 4 張起手牌 → 決定先手。</li>
+            <li><b>午夜鐘聲</b>：大家同時猜鐘敲幾下（1–6），老烏鴉敲出真正的數字，猜得最接近的人先手。實體版喊一聲「咚！」、用手勢比數字（握拳＝6）、擲一顆骰子。</li>
+            <li>你可以公開說出自己的陣營，也可以說謊，但不能出示面具牌；承諾沒有約束力。</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>各人數的陣營配置<small>3 到 6 人</small></summary>
+        <div class="body">
+          <table class="tbl">
+            <tr><th>人數</th><th>面具牌池</th><th>說明</th></tr>
+            <tr><td>3 人</td><td>銀 2・金 2・浪 1，抽 3 張</td><td>可能缺一個陣營</td></tr>
+            <tr><td>4 人</td><td>銀 2・金 2・浪 1，抽 4 張</td><td>可能沒有流浪客</td></tr>
+            <tr><td>5 人</td><td>銀 2・金 2・浪 1</td><td>固定 2／2／1</td></tr>
+            <tr><td>6 人</td><td>銀 2・金 2・浪 2</td><td>固定 2／2／2；兩位流浪客不共享勝利</td></tr>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 信物牌 -->
+<section id="cards">
+  <div class="wrap">
+    <p class="eyebrow rv">信物牌</p>
+    <h2 class="rv">一張牌，三種用途</h2>
+    <p class="lead rv">同一張牌可以<b>收進收集區當碎片</b>、<b>打出去當錢</b>，或<b>發動效果後丟掉</b>。面額越高，效果越弱。</p>
+    <div class="cards">
+      <div class="card a rv">
+        <div class="t"><span class="v">2</span><span class="ty">銀月碎片</span></div>
+        <svg viewBox="0 0 84 84" fill="none" stroke="#a78bdb" stroke-width="2" stroke-linejoin="round"><path d="M42 6 L60 34 L52 78 L32 78 L24 34Z"/><path d="M42 6 V78 M24 34 H60" opacity=".5"/></svg>
+        <div class="e"><b>封口</b>指定一人，本次競標不能出價</div>
+      </div>
+      <div class="card b rv">
+        <div class="t"><span class="v">3</span><span class="ty">金陽碎片</span></div>
+        <svg viewBox="0 0 84 84" fill="none" stroke="#d9bf72" stroke-width="2" stroke-linecap="round"><circle cx="42" cy="42" r="16"/><path d="M42 8v12M42 64v12M8 42h12M64 42h12M18 18l8 8M58 58l8 8M66 18l-8 8M26 58l-8 8"/></svg>
+        <div class="e"><b>保險</b>沒得標就取回付出的牌</div>
+      </div>
+      <div class="card x rv">
+        <div class="t"><span class="v">1</span><span class="ty">詛咒徽章</span></div>
+        <svg viewBox="0 0 84 84" fill="none" stroke="#8fc47a" stroke-width="2" stroke-linecap="round"><circle cx="42" cy="42" r="30"/><circle cx="42" cy="42" r="22" stroke-dasharray="3 5" opacity=".6"/><path d="M30 36l10 5M54 36l-10 5M30 58q12-10 24 0"/></svg>
+        <div class="e"><b>燙手山芋</b>收到 2 枚就會昏倒</div>
+      </div>
+      <div class="legend rv">
+        <b style="color:var(--text)">怎麼看一張牌</b>
+        <ol>
+          <li><b>左上大字</b>：當錢打出去時的面額</li>
+          <li><b>右上</b>：這是哪一種信物</li>
+          <li><b>中間</b>：圖案</li>
+          <li><b>下方</b>：當手牌使用時的效果</li>
+        </ol>
+        <p style="margin-top:14px">全副牌 90 張：銀月碎片 35、金陽碎片 35、詛咒徽章 20。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 角色 -->
+<section id="roles">
+  <div class="wrap">
+    <p class="eyebrow rv">25 位來客</p>
+    <h2 class="rv">每個人都有點怪</h2>
+    <p class="lead rv">開局每人拿 3 張角色牌，選 1 張<b>公開</b>。能力全桌都看得到，所以你可以預判對手。每個角色也有自己的故事和心願——它們之後會成為流浪客各自的專屬目標。</p>
+    <div class="filters rv" id="filters"></div>
+    <div class="roles" id="grid"></div>
+    <p class="note">＊ 角色圖示是暫用的 emoji，正式美術之後再換。能力仍在測試調整中。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="q">今晚的拍賣到此為止。<br>記得——蓋著黑布的，別全信。</div>
+    <div>《銀月金陽：午夜商會》設計中　·　規則與數值仍會調整</div>
+  </div>
+</footer>
+
+<script>
+const ROLES = [{"n": 1, "name": "浣熊", "type": "進攻", "ability": "偷 1 張手牌，換 1 張給他", "win": "累計偷牌 5 次", "nick": "阿灰", "story": "自稱劇院裡最會「借東西」的來客。他不覺得那叫偷，只是讓物品暫時換了主人，順便留一張自己的破牌當謝禮。", "wish": "把整座劇院的燭台都換成自己的。"}, {"n": 2, "name": "狸貓", "type": "經濟", "ability": "你出的信物被別人得標時，二選一：抽 1 張，或從本場輸家被丟棄的出價牌中撿 1 張進手牌", "win": "累計你出的信物被別人得標 3 次", "nick": "金算盤", "story": "靠賣「看起來很值錢的樹葉」起家，連老烏鴉都被他賣過一根羽毛。每個人都知道他在做生意，卻不知道他的帳本上寫著誰欠誰。", "wish": "開一間永遠不打烊的店。"}, {"n": 3, "name": "猴子", "type": "死亡", "ability": "別人得標時，把牌堆 1 張＋你的 1 張手牌＋該信物洗混，讓得標者三選一", "win": "累計由你的能力讓別人收到詛咒徽章 2 次", "nick": "阿嘻", "story": "把全部家當押在最後一手的老賭徒，輸了就笑，贏了笑得更大聲。他最愛看別人拆禮物的表情，尤其是拆到詛咒的那一瞬間。", "wish": "再來一把，就一把。"}, {"n": 4, "name": "倉鼠", "type": "經濟", "ability": "手牌上限 9；你的回合結束時可丟 1 張再抽 1 張（換牌）", "win": "回合結束手牌 9 張", "nick": "糧倉", "story": "兩頰永遠鼓鼓的，據說塞著一整個冬天的存糧。他來劇院只為一件事：把今晚拍到的一切都搬回洞裡。", "wish": "一座永遠裝不滿的穀倉。"}, {"n": 5, "name": "貓頭鷹", "type": "情報", "ability": "免費偷看隱藏信物", "win": "回合結束時，你收集區沒有詛咒徽章，且至少 2 名其他玩家收集區各有 1 個", "nick": "老花", "story": "劇院裡最年長的來客，在黑暗中看得最清楚。他很少說話，只用一種「我早就知道」的眼神看著你，讓你突然想檢查自己的口袋。", "wish": "親眼看見銀月與金陽並排發光。"}, {"n": 6, "name": "狐狸", "type": "死亡", "ability": "指定一人自選丟 1 張牌", "win": "你打出的死亡信物被別人收下累計 3 次", "nick": "白尾", "story": "笑起來非常迷人，而這正是危險之處。聽說他從沒親手害過誰，倒楣的人只是剛好收下了他「好心」遞過來的東西。", "wish": "看一場所有人都相信他的戲。"}, {"n": 7, "name": "黑貓", "type": "死亡", "ability": "倒下只需休息 1 回合；倒下時可把 1 枚詛咒徽章轉給別人", "win": "倒下的那一刻，收集區有 A、B 碎片合計 3 個以上", "nick": "夜子", "story": "傳說有九條命，所以他從不怕昏倒，每次醒來都說「剛好睡飽」。沒人確定他到底用掉了幾條，他自己也沒在算。", "wish": "找回遺失的第九條命。"}, {"n": 8, "name": "喜鵲", "type": "經濟", "ability": "你得標後，可從公開的棄牌堆挑 1 張面額 ≥3 的牌拿進手牌", "win": "收集區面額合計 ≥ 12", "nick": "閃閃", "story": "只要有東西閃一下，她的眼睛就會跟過去。劇院的天花板上，藏著她三年來撿到的每一片亮晶晶。", "wish": "把銀月與金陽並排擺進自己的收藏。"}, {"n": 9, "name": "松鼠", "type": "經濟", "ability": "每輪結束可選：多抽 1 張，或把 1 張手牌埋起來，下輪結束時取回並多得 1 張", "win": "回合結束時手牌 6 張", "nick": "小栗", "story": "習慣把東西「埋起來晚點再用」，埋完又常常忘記在哪。劇院後院長出的那幾棵小樹，據說都是他忘記的收藏。", "wish": "找回自己埋過的所有東西。"}, {"n": 10, "name": "刺蝟", "type": "防禦", "ability": "被偷牌／破壞時二選一：反擊（對方隨機丟 1 張），或縮起來（效果無效，你自選丟 1 張）", "win": "累計被針對 5 次", "nick": "球球", "story": "很害羞，一被碰到就縮成一團。他其實不愛傷人，只是別人伸手之前，從來沒問過他。", "wish": "被輕輕拍一下，卻不會刺痛任何人。"}, {"n": 11, "name": "烏龜", "type": "防禦", "ability": "每局一次丟棄剛收下的死亡信物", "win": "累計成功推出死亡信物 3 次", "nick": "慢慢", "story": "比所有來客都早到劇院，因為他是爬進來的。遇到麻煩就先縮進殼裡，等麻煩自己走開。", "wish": "把殼擴建成一棟有窗戶的小房子。"}, {"n": 12, "name": "蛇", "type": "進攻", "ability": "讓一人下個自己回合少抽 1 張", "win": "累計使用 5 次", "nick": "絲絲", "story": "說話總是輕聲細語，像貼著耳朵吐氣。他非常有禮貌，只是聽完之後，你不知為何會覺得有點累。", "wish": "讓所有人都慢下來。"}, {"n": 13, "name": "蝙蝠", "type": "情報", "ability": "偷看一人全部手牌", "win": "累計看到對方有死亡信物 4 次", "nick": "夜視", "story": "白天倒掛著睡覺，夜裡是劇院最忙的人。他看得見每個人藏在袖子裡的東西，卻從不說，只在小筆記本上寫寫畫畫。", "wish": "看一次完全沒有祕密的夜晚。"}, {"n": 14, "name": "熊", "type": "進攻", "ability": "棄 3 張牌，搶一個信物", "win": "累計搶奪 3 次", "nick": "大塊頭", "story": "體型大、力氣大、聲音也大。他不太懂什麼叫「談條件」，通常是放下一堆牌，直接把想要的拿走，事後再不好意思地道歉。", "wish": "冬眠前，把洞裡填得滿滿的。"}, {"n": 15, "name": "獅子", "type": "進攻", "ability": "回合結束時二選一：手牌最多的其他人丟 1 張，或手牌最少的其他人抽 1 張", "win": "回合結束時，你的手牌比所有其他玩家都多", "nick": "陛下", "story": "自封為「劇院的王」，每場拍賣結束都要「收一點稅」。沒人記得有誰選過他，但也沒人敢說。", "wish": "讓整座森林都向他納稅。"}, {"n": 16, "name": "變色龍", "type": "偽裝", "ability": "得標的信物可面朝下收集", "win": "收集區有 A、B、死亡信物各至少 1 個，且信物共 5 個", "nick": "千面", "story": "沒人看過他的本色，連他自己也想不起來了。今天是銀月的顏色，明天可能就是金陽，後天乾脆變成椅子。", "wish": "找回自己原本的顏色。"}, {"n": 17, "name": "水獺", "type": "社交", "ability": "與一人交換 1 張手牌", "win": "累計成功交換 3 次", "nick": "滑溜", "story": "愛玩，更愛交朋友。口袋裡永遠有一顆光滑的小石頭，專門拿來跟別人「換個好玩的」。", "wish": "換到全森林最有趣的東西。"}, {"n": 18, "name": "鴿子", "type": "支援", "ability": "得標的信物可送給任一玩家", "win": "累計送出信物 2 個", "nick": "信使", "story": "劇院裡唯一敢在各派之間穿梭的信使，替人送信、送包裹，從不拆開。有人說他中立，有人說他只是還沒被收買。", "wish": "把一封遲到多年的信送到。"}, {"n": 19, "name": "山羊", "type": "死亡", "ability": "收到 3 個詛咒徽章才倒下；輪到你時可把收集區 1 枚詛咒徽章當面額 2 的出價打出（用後丟棄）", "win": "收集區死亡信物 2 個，A、B 合計 3 個（各至少 1）", "nick": "鐵胃", "story": "什麼都吃，連被詛咒的東西也一樣。他說那只是「有點酸」，但還能下嚥。大家看他的眼神從佩服慢慢變成了擔心。", "wish": "嚐一次傳說中不會酸的東西。"}, {"n": 20, "name": "鵝", "type": "防禦", "ability": "棄 1 張牌，進入警戒免疫偷／破壞／封口", "win": "累計擋下 3 次攻擊", "nick": "看門鵝", "story": "劇院的老看門鵝，脾氣差、嗓門大，誰靠近都先吼一聲。其實她只是怕有人偷走她守了很久的東西。", "wish": "安心睡一整夜。"}, {"n": 21, "name": "章魚", "type": "效果牌", "ability": "輪到你時可使用 2 張效果牌", "win": "同一場競標中使用 3 張效果牌", "nick": "八爪", "story": "八隻手同時整理帳目、舉牌、剝橘子。他最大的煩惱是手太多，常常不記得哪一隻剛才做了什麼。", "wish": "擁有一個很大、很整齊的抽屜。"}, {"n": 22, "name": "鸚鵡", "type": "複製", "ability": "本回合複製別人的角色能力", "win": "累計模仿 4 次", "nick": "回聲", "story": "學得最像的來客，連老烏鴉的口頭禪都學會了。你以為在跟他說話，其實是在跟自己的聲音說話。", "wish": "說出一句真正屬於自己的話。"}, {"n": 23, "name": "獵犬", "type": "情報", "ability": "每局一次，看一人的陣營牌", "win": "收集區同一種（A 或 B）信物 3 個，且 A、B 共 4 個", "nick": "尋味", "story": "鼻子比誰都靈，據說能聞出誰在說謊。他的主人早已不在，他還是每個月圓夜來到劇院，尋找一股熟悉的味道。", "wish": "再聞到那股熟悉的氣味。"}, {"n": 24, "name": "孔雀", "type": "社交", "ability": "公開打出信物時二選一：抽 1 張，或再翻開牌堆頂 1 張一起拍賣", "win": "累計公開打出 5 次", "nick": "華麗", "story": "一進場，所有人的目光都會跟著他的尾羽移動。他覺得拍賣會就是一場秀，而他永遠是壓軸。", "wish": "站在聚光燈中央，直到天亮。"}, {"n": 25, "name": "長頸鹿", "type": "情報", "ability": "回合開始偷看牌堆頂 3 張", "win": "回合結束手牌有 5 種不同效果", "nick": "高處", "story": "比別人高，所以總是最先看到遠處的事，也常因此忘記腳邊。他說自己看到了「下一張牌」，大家都當笑話聽。", "wish": "看見森林的盡頭。"}];
+const EMOJI = {"浣熊":"🦝","狸貓":"🦡","猴子":"🐵","倉鼠":"🐹","貓頭鷹":"🦉","狐狸":"🦊","黑貓":"🐈‍⬛","喜鵲":"🐦","松鼠":"🐿️","刺蝟":"🦔","烏龜":"🐢","蛇":"🐍","蝙蝠":"🦇","熊":"🐻","獅子":"🦁","變色龍":"🦎","水獺":"🦦","鴿子":"🕊️","山羊":"🐐","鵝":"🪿","章魚":"🐙","鸚鵡":"🦜","獵犬":"🐕","孔雀":"🦚","長頸鹿":"🦒"};
+const types = ["全部", ...new Set(ROLES.map(r => r.type))];
+let cur = "全部";
+const fl = document.getElementById("filters"), grid = document.getElementById("grid");
+function render(){
+  fl.innerHTML = types.map(t => `<button class="flt ${t===cur?"on":""}" data-t="${t}">${t}</button>`).join("");
+  grid.innerHTML = ROLES.filter(r => cur==="全部" || r.type===cur).map(r => `
+    <div class="role">
+      <div class="h"><div class="em">${EMOJI[r.name]||"🐾"}</div><div><h3>${r.name}<span class="nk">「${r.nick}」</span></h3><div class="ty">${r.type}型</div></div></div>
+      <div class="k">能力</div><p class="ab">${r.ability}</p>
+      <div class="k w">故事</div><p>${r.story}</p>
+      <div class="k m">心願</div><p class="wish">${r.wish}</p>
+    </div>`).join("");
+}
+fl.addEventListener("click", e => { const b = e.target.closest(".flt"); if(b){ cur = b.dataset.t; render(); }});
+render();
+// 滾動淡入
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
