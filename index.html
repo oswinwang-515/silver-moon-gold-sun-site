@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0a18">
 <title>銀月金陽：午夜商會 — 隱藏身分的卡牌遊戲</title>
 <meta name="description" content="3–6 人隱藏身分卡牌遊戲。動物們戴著面具，在月圓之夜的詛咒拍賣會上競標、收集碎片，也提防誰是同伴。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,15 +21,15 @@
   --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.85;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 section{padding:110px 0 20px}
-.eyebrow{font-size:13px;letter-spacing:.28em;color:var(--green);text-transform:uppercase;margin:0 0 14px}
+.eyebrow{font-size:0.8125rem;letter-spacing:.28em;color:var(--green);text-transform:uppercase;margin:0 0 14px}
 h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1.25;margin:0 0 18px;letter-spacing:.03em}
 h3{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:.04em}
-.lead{color:var(--muted);max-width:640px;font-size:18px;margin:0}
+.lead{color:var(--muted);max-width:640px;font-size:1.125rem;margin:0}
 .lead b,.muted b,p b{color:var(--text);font-weight:500}
 .muted{color:var(--muted)}
 
@@ -38,9 +41,9 @@ h3{font-family:var(--serif);font-weight:700;margin:0;letter-spacing:.04em}
 /* 導覽 */
 nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(13,10,19,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.logo{font-family:var(--serif);font-weight:700;letter-spacing:.18em;font-size:16px}
+.logo{font-family:var(--serif);font-weight:700;letter-spacing:.18em;font-size:1rem}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-nav ul a{font-size:14px;color:var(--muted);letter-spacing:.08em;transition:color .2s}
+nav ul a{font-size:0.875rem;color:var(--muted);letter-spacing:.08em;transition:color .2s}
 nav ul a:hover{color:var(--text)}
 
 /* Hero */
@@ -48,15 +51,15 @@ nav ul a:hover{color:var(--text)}
 .hero::before{content:"";position:absolute;right:-8%;top:8%;width:620px;height:620px;border-radius:50%;
   background:radial-gradient(circle,rgba(143,196,122,.18) 0,rgba(167,139,219,.10) 38%,transparent 68%);filter:blur(6px)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero .sub2{font-family:var(--serif);font-size:22px;letter-spacing:.5em;color:var(--muted);margin:-4px 0 6px}
+.hero .sub2{font-family:var(--serif);font-size:1.375rem;letter-spacing:.5em;color:var(--muted);margin:-4px 0 6px}
 .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(56px,9.5vw,112px);line-height:1.05;margin:0;letter-spacing:.06em}
 .hero h1 span{color:var(--green)}
-.hero .en{font-size:13px;letter-spacing:.5em;color:var(--faint);margin:20px 0 26px}
-.hero p.lead{font-size:19px}
+.hero .en{font-size:0.8125rem;letter-spacing:.5em;color:var(--faint);margin:20px 0 26px}
+.hero p.lead{font-size:1.1875rem}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 34px}
-.chip{font-size:13px;padding:3px 14px;border:1px solid var(--line2);border-radius:99px;color:var(--muted)}
+.chip{font-size:0.8125rem;padding:3px 14px;border:1px solid var(--line2);border-radius:99px;color:var(--muted)}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 28px;border-radius:99px;font-size:15px;letter-spacing:.08em;border:1px solid var(--line2);transition:.25s}
+.btn{display:inline-block;padding:11px 28px;border-radius:99px;font-size:0.9375rem;letter-spacing:.08em;border:1px solid var(--line2);transition:.25s}
 .btn.main{background:var(--green);border-color:var(--green);color:#10200b;font-weight:700}
 .btn.main:hover{background:#a3d68f;transform:translateY(-2px)}
 .btn:not(.main):hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px)}
@@ -64,13 +67,13 @@ nav ul a:hover{color:var(--text)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .tw{animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.9}50%{opacity:.25}}
-.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.4em;color:var(--faint)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:0.6875rem;letter-spacing:.4em;color:var(--faint)}
 
 /* 世界觀 */
 .story{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px}
 .story p{margin:0 0 16px;color:var(--muted)}
-.quote{border-left:2px solid var(--green);padding:4px 0 4px 22px;font-family:var(--serif);font-size:20px;line-height:1.9;color:var(--text)}
-.quote small{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;color:var(--faint);letter-spacing:.1em}
+.quote{border-left:2px solid var(--green);padding:4px 0 4px 22px;font-family:var(--serif);font-size:1.25rem;line-height:1.9;color:var(--text)}
+.quote small{display:block;margin-top:10px;font-family:var(--sans);font-size:0.8125rem;color:var(--faint);letter-spacing:.1em}
 .facts{list-style:none;margin:0;padding:0}
 .facts li{padding:15px 0;border-bottom:1px solid var(--line);color:var(--muted);display:flex;gap:16px}
 .facts li:first-child{border-top:1px solid var(--line)}
@@ -81,38 +84,38 @@ nav ul a:hover{color:var(--text)}
 .f{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px 28px;position:relative;overflow:hidden;transition:.3s}
 .f::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--c)}
 .f:hover{transform:translateY(-4px);border-color:var(--line2)}
-.f .mk{width:46px;height:46px;border-radius:50%;border:1px solid var(--c);display:grid;place-items:center;color:var(--c);font-size:20px;margin-bottom:18px}
-.f h3{font-size:24px}
-.f .sub{font-size:12px;letter-spacing:.2em;color:var(--c);margin:4px 0 14px}
-.f p{margin:0 0 14px;color:var(--muted);font-size:15.5px;line-height:1.75}
-.f .goal{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--text)}
+.f .mk{width:46px;height:46px;border-radius:50%;border:1px solid var(--c);display:grid;place-items:center;color:var(--c);font-size:1.25rem;margin-bottom:18px}
+.f h3{font-size:1.5rem}
+.f .sub{font-size:0.75rem;letter-spacing:.2em;color:var(--c);margin:4px 0 14px}
+.f p{margin:0 0 14px;color:var(--muted);font-size:0.9688rem;line-height:1.75}
+.f .goal{border-top:1px solid var(--line);padding-top:14px;font-size:0.9375rem;color:var(--text)}
 .f.a{--c:var(--violet)} .f.b{--c:var(--gold)} .f.c{--c:var(--green)}
-.callout{margin-top:26px;padding:18px 24px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:15.5px}
+.callout{margin-top:26px;padding:18px 24px;border:1px dashed var(--line2);border-radius:14px;color:var(--muted);font-size:0.9688rem}
 .callout b{color:var(--text)}
 
 /* 玩法 */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line)}
 .step{padding:28px 24px 8px 0;position:relative}
 .step + .step{padding-left:24px;border-left:1px solid var(--line)}
-.step .n{font-family:var(--serif);font-size:54px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px var(--violet);opacity:.7}
-.step h3{font-size:21px;margin:12px 0 8px}
-.step p{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+.step .n{font-family:var(--serif);font-size:3.375rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px var(--violet);opacity:.7}
+.step h3{font-size:1.3125rem;margin:12px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:0.9375rem;line-height:1.75}
 
 /* 規則手風琴 */
 .acc{margin-top:40px;border-top:1px solid var(--line)}
 details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:22px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.04em}
+summary{list-style:none;cursor:pointer;padding:22px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.04em}
 summary::-webkit-details-marker{display:none}
-summary small{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--faint);letter-spacing:.02em;flex:1;text-align:right}
-summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:26px;color:var(--green);transition:transform .3s}
+summary small{font-family:var(--sans);font-weight:400;font-size:0.875rem;color:var(--faint);letter-spacing:.02em;flex:1;text-align:right}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:1.625rem;color:var(--green);transition:transform .3s}
 details[open] summary::after{transform:rotate(45deg)}
-details .body{padding:0 4px 26px;color:var(--muted);font-size:15.5px;max-width:820px}
+details .body{padding:0 4px 26px;color:var(--muted);font-size:0.9688rem;max-width:820px}
 details .body p{margin:0 0 12px}
 details ul{margin:6px 0 12px;padding-left:20px}
 details li{margin:4px 0}
-.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:0.9062rem}
 .tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
-.tbl th{color:var(--faint);font-weight:500;font-size:12.5px;letter-spacing:.12em}
+.tbl th{color:var(--faint);font-weight:500;font-size:0.7812rem;letter-spacing:.12em}
 .tbl td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
 
 /* 信物牌 */
@@ -121,19 +124,19 @@ details li{margin:4px 0}
 .card:hover{transform:translateY(-8px) rotate(-1.5deg);border-color:var(--c)}
 .card::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:10px;pointer-events:none}
 .card .t{display:flex;justify-content:space-between;align-items:flex-start}
-.card .v{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1;color:var(--c)}
-.card .ty{font-size:12px;letter-spacing:.14em;color:var(--muted);padding-top:6px}
+.card .v{font-family:var(--serif);font-weight:900;font-size:2.75rem;line-height:1;color:var(--c)}
+.card .ty{font-size:0.75rem;letter-spacing:.14em;color:var(--muted);padding-top:6px}
 .card svg{display:block;width:84px;height:84px;margin:10px auto 6px}
-.card .e{position:absolute;left:14px;right:14px;bottom:14px;border-top:1px solid var(--line);padding-top:8px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.5}
-.card .e b{display:block;font-family:var(--serif);font-size:17px;color:var(--text);margin-bottom:1px}
+.card .e{position:absolute;left:14px;right:14px;bottom:14px;border-top:1px solid var(--line);padding-top:8px;text-align:center;font-size:0.7812rem;color:var(--muted);line-height:1.5}
+.card .e b{display:block;font-family:var(--serif);font-size:1.0625rem;color:var(--text);margin-bottom:1px}
 .card.a{--c:var(--violet)} .card.b{--c:var(--gold)} .card.x{--c:var(--green)}
-.legend{flex:1;min-width:250px;align-self:center;color:var(--muted);font-size:15.5px}
+.legend{flex:1;min-width:250px;align-self:center;color:var(--muted);font-size:0.9688rem}
 .legend ol{margin:10px 0 0;padding-left:20px}
 .legend li{margin:6px 0}
 
 /* 角色 */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 26px}
-.flt{background:none;border:1px solid var(--line2);color:var(--muted);padding:3px 16px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.flt{background:none;border:1px solid var(--line2);color:var(--muted);padding:3px 16px;border-radius:99px;font:inherit;font-size:0.875rem;cursor:pointer;transition:.2s}
 .flt:hover{color:var(--text);border-color:var(--text)}
 .flt.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:500}
 .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -143,24 +146,24 @@ details li{margin:4px 0}
 .role .h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .role .em{width:60px;height:60px;flex:none}
 .role .em img{width:100%;height:100%;display:block}
-.role h3{font-size:19px;line-height:1.2}
-.role .ty{font-size:11.5px;letter-spacing:.2em;color:var(--faint)}
-.role .k{font-size:11px;letter-spacing:.18em;color:var(--green);margin:12px 0 2px}
+.role h3{font-size:1.1875rem;line-height:1.2}
+.role .ty{font-size:0.7188rem;letter-spacing:.2em;color:var(--faint)}
+.role .k{font-size:0.6875rem;letter-spacing:.18em;color:var(--green);margin:12px 0 2px}
 .role .k.w{color:var(--violet)}
-.role p{margin:0;font-size:14.5px;line-height:1.7;color:var(--muted)}
+.role p{margin:0;font-size:0.9062rem;line-height:1.7;color:var(--muted)}
 .role p.ab{color:var(--text)}
-.role .nk{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--faint);margin-left:6px}
+.role .nk{font-family:var(--sans);font-weight:400;font-size:0.8125rem;color:var(--faint);margin-left:6px}
 .role .k.m{color:var(--gold)}
 .role p.wish{font-style:italic;color:var(--gold);opacity:.9}
-.note{font-size:13.5px;color:var(--faint);margin-top:26px}
+.note{font-size:0.8438rem;color:var(--faint);margin-top:26px}
 
 /* 人數 */
 .two{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;margin-top:40px;align-items:start}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
-.panel h3{font-size:18px;margin-bottom:6px}
+.panel h3{font-size:1.125rem;margin-bottom:6px}
 
-footer{margin-top:130px;border-top:1px solid var(--line);padding:56px 0 70px;text-align:center;color:var(--faint);font-size:14px}
-footer .q{font-family:var(--serif);font-size:22px;color:var(--text);line-height:1.9;margin-bottom:14px}
+footer{margin-top:130px;border-top:1px solid var(--line);padding:56px 0 70px;text-align:center;color:var(--faint);font-size:0.875rem}
+footer .q{font-family:var(--serif);font-size:1.375rem;color:var(--text);line-height:1.9;margin-bottom:14px}
 
 @media(max-width:900px){
   .hero .wrap,.story,.two{grid-template-columns:1fr}
